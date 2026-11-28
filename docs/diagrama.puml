@@ -1,0 +1,31 @@
+@startuml
+skinparam classAttributeIconSize 0
+abstract class Pessoa { +nome: str; +cpf: str; +papel(): str }
+class Cliente { +telefone: str; +papel(): str }
+class Endereco { +rua: str; +cidade: str }
+abstract class Veiculo { +placa: str; +modelo: str; +diaria_base: float; +disponivel: bool
+  +calcular_valor(dias): float; +tipo(): str; +detalhe(): str }
+class Carro { +portas: int }
+class Moto { +cilindradas: int }
+class Caminhao { +capacidade_kg: int }
+class Locacao { +id: int; +dias: int; +ativa: bool; +multa: float
+  +adicionar_adicional(); +encerrar(); +total(): float }
+class AdicionalLocacao { +descricao: str; +valor: float }
+class Locadora { +cadastrar_cliente(); +cadastrar_veiculo(); +alugar(); +devolver() }
+class CalculadoraMulta { +calcular(): float }
+class GeradorRecibo { +gerar(): str }
+
+Pessoa <|-- Cliente
+Veiculo <|-- Carro
+Veiculo <|-- Moto
+Veiculo <|-- Caminhao
+Cliente *-- Endereco
+Locacao *-- "0..*" AdicionalLocacao
+Locacao --> Cliente
+Locacao --> Veiculo
+Locadora o-- Cliente
+Locadora o-- Veiculo
+Locadora o-- Locacao
+Locadora ..> CalculadoraMulta
+Locadora ..> GeradorRecibo
+@enduml
